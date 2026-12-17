@@ -1,10 +1,18 @@
 import streamlit as st
+import os
 import httpx
-from routing import roi,examples
+from routing import roi,examples,test,models,predict,compare
 st.set_page_config(page_title='Alder Lane | Routing lab',layout='wide')
-url='http://127.0.0.1:8000'
+url=os.getenv('ALDER_LOCAL_API')
 def get(path):
-    return httpx.get(url+path,timeout=20).raise_for_status().json()
+    if url:
+        return httpx.get(url+path,timeout=20).raise_for_status().json()
+    if path == '/samples':
+        return [msg for msg,_ in test]
+    if path == '/benchmark':
+        return compare()
+    msg,label=test[int(path.split('/')[-1])]
+    return dict(votes={n:predict(n,msg)[0] for n in models},expected=label)
 st.caption('ALDER LANE   /   CUSTOMER OPERATIONS     •     SYNTHETIC PILOT')
 st.title('Where should this ticket go?')
 review,bench,finance=st.tabs(['Review a ticket','Compare models','Estimate ROI'])
@@ -17,9 +25,14 @@ with review:
     queues=list(examples)
     choice=st.selectbox('Reviewer decision',queues,index=queues.index(data['votes']['Linear SVM']),key=f'q{i}')
     if st.button('Save review',type='primary'):
-        d=httpx.post(url+'/review',json=dict(index=i,queue=choice)).raise_for_status().json()
+        if url:
+            d=httpx.post(url+'/review',json=dict(index=i,queue=choice)).raise_for_status().json()
+        else:
+            reviews=st.session_state.setdefault('reviews',[])
+            reviews.append((i,choice))
+            d=dict(storage='this session',count=len(reviews))
         st.success(f"Saved to {d['storage']} · {d['count']} reviews · Reference queue is {data['expected']}")
-    st.caption('Saving records your decision only. No customer action is taken.')
+    st.caption('Saving records your decision only. No customer action is taken.' if url else 'Reviews are temporary and visible only in this session.')
 with bench:
     if 'rows' not in st.session_state or st.button('Run again'):
         st.session_state.rows=get('/benchmark')

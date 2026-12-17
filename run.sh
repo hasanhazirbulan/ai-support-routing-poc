@@ -8,7 +8,7 @@ trap 'kill "$api_pid" 2>/dev/null || true' EXIT
 for i in {1..60}; do
     kill -0 "$api_pid" || exit 1
     if curl -fs http://127.0.0.1:8000/samples >/dev/null; then
-        python -m streamlit run app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
+        ALDER_LOCAL_API=http://127.0.0.1:8000 python -m streamlit run app.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
         exit
     fi
     sleep 1
