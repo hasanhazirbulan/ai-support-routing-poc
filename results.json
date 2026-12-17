@@ -1,0 +1,74 @@
+[
+  {
+    "model": "Naive Bayes",
+    "correct": 21,
+    "accuracy": 87.5,
+    "median_ms": 0.2104,
+    "api_usd_per_1000": 0.0,
+    "errors": [
+      [
+        "Courier never arrived",
+        "Delivery",
+        "Account"
+      ],
+      [
+        "I want to swap my jacket",
+        "Returns",
+        "Delivery"
+      ],
+      [
+        "Waiting for refund after return",
+        "Billing",
+        "Returns"
+      ]
+    ]
+  },
+  {
+    "model": "Logistic",
+    "correct": 20,
+    "accuracy": 83.3,
+    "median_ms": 0.2176,
+    "api_usd_per_1000": 0.0,
+    "errors": [
+      [
+        "Courier never arrived",
+        "Delivery",
+        "Account"
+      ],
+      [
+        "I want to swap my jacket",
+        "Returns",
+        "Delivery"
+      ],
+      [
+        "Waiting for refund after return",
+        "Billing",
+        "Returns"
+      ],
+      [
+        "Edit profile email please",
+        "Account",
+        "Billing"
+      ]
+    ]
+  },
+  {
+    "model": "Linear SVM",
+    "correct": 22,
+    "accuracy": 91.7,
+    "median_ms": 0.219,
+    "api_usd_per_1000": 0.0,
+    "errors": [
+      [
+        "I want to swap my jacket",
+        "Returns",
+        "Account"
+      ],
+      [
+        "Waiting for refund after return",
+        "Billing",
+        "Returns"
+      ]
+    ]
+  }
+]
