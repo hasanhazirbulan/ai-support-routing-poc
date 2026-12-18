@@ -12,6 +12,17 @@ A customer writes “Waiting for refund after return.” All three classifiers s
 
 *Illustrated replay based on the [saved predictions](results.json). Alder Lane is fictional. All 48 messages are synthetic. The demo runs without API keys.*
 
+## Project retrospective
+
+**Problem.** Incorrect support routing causes avoidable transfers.
+
+**Engineering decision & trade-off.** Compare inexpensive local classifiers; retain human final queue selection instead of fully automating decisions.
+
+**What changed / evidence.** On 24 synthetic test tickets SVM got 22 correct, NB 21 and logistic regression 20. All misrouted the refund example. ROI is modeled, not realized.
+
+**What I would do differently today.** Use a larger independent holdout, stratify errors by queue and measure actual correction time before setting an abstention threshold.
+
+
 ## Try the review workflow
 
 | In the app | What to try | What to look for |
